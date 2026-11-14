@@ -24,6 +24,19 @@ export class TableDialog {
             </div>
         `;
         this.tbody = this.element.querySelector('tbody');
+        this.tbody.addEventListener('click', (event) => {
+            const row = event.target.closest('tr');
+            if (!row || !this.tbody.contains(row)) return;
+            this.onSelect(Number(row.dataset.index));
+        });
+        this.tbody.addEventListener('keydown', (event) => {
+            const row = event.target.closest('tr');
+            if (!row || !this.tbody.contains(row)) return;
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                this.onSelect(Number(row.dataset.index));
+            }
+        });
         this.element.querySelector('.dialog-close').addEventListener(
             'click',
             () => this.close()
@@ -42,15 +55,9 @@ export class TableDialog {
         this.tbody.replaceChildren();
         shapes.forEach((shape, index) => {
             const row = document.createElement('tr');
+            row.dataset.index = String(index);
             row.tabIndex = 0;
             row.setAttribute('role', 'button');
-            row.addEventListener('click', () => this.onSelect(index));
-            row.addEventListener('keydown', (event) => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    this.onSelect(index);
-                }
-            });
             const tool = TOOLS.find((item) => shape.constructor === item.shapeClass);
             const values = [
                 tool?.name ?? shape.constructor.name,

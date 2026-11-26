@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab6 - Менеджер</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="manager">
+        <h1>Lab6 - Менеджер системи</h1>
+        <p>Варіант 2: створення вектора, показ чисел та сортування.</p>
+
+        <button id="open-dialog" type="button">Ввести параметри</button>
+        <dialog id="parameters-dialog">
+            <form id="parameters-form">
+                <h2>Параметри вектора</h2>
+                <label>
+                    Кількість елементів n
+                    <input id="n" name="n" type="number" min="1" max="100" value="12" required>
+                </label>
+                <label>
+                    Мінімум Min
+                    <input id="min" name="min" type="number" step="any" value="-10" required>
+                </label>
+                <label>
+                    Максимум Max
+                    <input id="max" name="max" type="number" step="any" value="10" required>
+                </label>
+                <div class="dialog-actions">
+                    <button id="execute" type="submit">Виконати</button>
+                    <button id="cancel" type="button">Скасувати</button>
+                </div>
+            </form>
+        </dialog>
+
+        <section class="status-panel" aria-live="polite">
+            <h2>Стан роботи</h2>
+            <div id="status">Очікує введення параметрів.</div>
+        </section>
+    </main>
+    <script type="module" src="lab6.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    color: #172033;
+    background: #eef3f8;
+}
+
+.manager,
+.object-window {
+    min-height: 100vh;
+    padding: 24px;
+}
+
+.manager {
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+button {
+    padding: 8px 14px;
+    border: 1px solid #245;
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #dceafa;
+}
+
+dialog {
+    width: 360px;
+    border: 1px solid #777;
+    border-radius: 6px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+}
+
+dialog::backdrop {
+    background: rgba(20, 30, 45, 0.35);
+}
+
+form {
+    display: grid;
+    gap: 12px;
+}
+
+label {
+    display: grid;
+    gap: 5px;
+}
+
+input {
+    padding: 8px;
+    border: 1px solid #8a96a5;
+    border-radius: 4px;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.status-panel {
+    margin-top: 20px;
+    padding: 12px;
+    border: 1px solid #b9c4d1;
+    background: #fff;
+}
+
+.number-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(90px, 1fr));
+    gap: 6px;
+    margin-top: 16px;
+}
+
+.number-grid span {
+    min-height: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #9daabd;
+    background: #fff;
+    font-family: Consolas, monospace;
+}
+
+.small-status {
+    margin-top: 12px;
+    color: #466;
+}
+
+@media (max-width: 500px) {
+    .number-grid {
+        grid-template-columns: repeat(2, minmax(90px, 1fr));
+    }
+}

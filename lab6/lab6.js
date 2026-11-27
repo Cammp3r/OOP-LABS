@@ -27,7 +27,8 @@ form.addEventListener('submit', (event) => {
         status.textContent = 'n повинно бути цілим числом від 1 до 100.';
         return;
     }
-    if (!Number.isFinite(min) || !Number.isFinite(max) || min > max) {
+    
+    if (!Number.isFinite(min) || !Number.isFinite(max) || min > max || min < -1000 || max > 1000) {
         status.textContent = 'Параметри Min і Max задано некоректно.';
         return;
     }

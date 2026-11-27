@@ -1,5 +1,4 @@
 const CHANNEL_NAME = 'lab6-object-channel';
-const VECTOR_KEY = 'lab6-vector';
 const channel = new BroadcastChannel(CHANNEL_NAME);
 
 const resultStatus = document.getElementById('result-status');
@@ -56,17 +55,6 @@ function renderVector(vector) {
         cell.textContent = value.toFixed(3);
         vectorElement.appendChild(cell);
     });
-}
-
-const savedText = localStorage.getItem(VECTOR_KEY);
-if (savedText) {
-    const vector = savedText
-        .split('\n')
-        .map((value) => Number(value))
-        .filter(Number.isFinite);
-    if (vector.length) {
-        sortAndDisplay(vector);
-    }
 }
 
 channel.postMessage({ type: 'object3-ready' });

@@ -1,5 +1,4 @@
 const CHANNEL_NAME = 'lab6-object-channel';
-const VECTOR_KEY = 'lab6-vector';
 const channel = new BroadcastChannel(CHANNEL_NAME);
 
 const parametersElement = document.getElementById('parameters');
@@ -32,7 +31,6 @@ async function generateAndSend({ n, min, max }) {
     renderVector(vector);
 
     const text = vector.join('\n');
-    localStorage.setItem(VECTOR_KEY, text);
 
     try {
         await navigator.clipboard.writeText(text);
@@ -40,7 +38,7 @@ async function generateAndSend({ n, min, max }) {
             'Вектор записано в буфер обміну.';
     } catch {
         clipboardStatus.textContent =
-            'Вектор збережено в локальному буфері браузера.';
+            'Браузер заборонив запис у буфер обміну; вектор буде передано каналом.';
     }
 
     channel.postMessage({
@@ -56,19 +54,6 @@ function renderVector(vector) {
         cell.textContent = value.toFixed(3);
         vectorElement.appendChild(cell);
     });
-}
-
-const savedText = localStorage.getItem(VECTOR_KEY);
-if (savedText) {
-    const savedVector = savedText
-        .split('\n')
-        .map((value) => Number(value))
-        .filter(Number.isFinite);
-    if (savedVector.length) {
-        parametersElement.textContent =
-            `Попередній вектор збережено: ${savedVector.length} елементів`;
-        renderVector(savedVector);
-    }
 }
 
 channel.postMessage({ type: 'object2-ready' });

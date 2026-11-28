@@ -5,7 +5,7 @@ const resultStatus = document.getElementById('result-status');
 const vectorElement = document.getElementById('sorted-vector');
 
 channel.addEventListener('message', (event) => {
-    if (event.data.type === 'vector-generated') {
+    if (event.data.type === 'sort-request') {
         readClipboardAndSort(event.data.vector);
     }
     if (event.data.type === 'manager-closing') {
